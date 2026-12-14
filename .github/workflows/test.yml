@@ -1,7 +1,7 @@
 name: Go
 on: [push]
-jobs:
 
+jobs:
   build:
     strategy:
       matrix:
@@ -10,9 +10,9 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Setup Go
-      uses: actions/setup-go@v6
+      uses: actions/setup-go@v7
       with:
         go-version: ${{ matrix.go-version }}
       id: go
@@ -20,5 +20,5 @@ jobs:
     - name: Build
       run: make
 
-    - name: test
+    - name: Test
       run: make test
